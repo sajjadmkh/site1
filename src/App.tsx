@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
+
 import { SiteHeader } from './components/SiteHeader';
 import { SiteFooter } from './components/SiteFooter';
 import { HomePage } from './pages/HomePage';
@@ -32,13 +33,10 @@ function ScrollManager() {
 }
 
 export default function App() {
-  const { pathname } = useLocation();
-  const isHome = pathname === '/';
-
   return (
     <div className="flex min-h-dvh flex-col bg-bone">
       <ScrollManager />
-      <SiteHeader transparent={isHome} />
+      <SiteHeader />
       <main className="flex-1">
         <Routes>
           <Route path="/" element={<HomePage />} />

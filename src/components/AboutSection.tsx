@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Factory, MapPin, ShieldCheck } from 'lucide-react';
 import { site } from '../data/site';
+import { Tilt3D } from './motion/Tilt3D';
 import { Reveal } from './Reveal';
 
 const points = [
@@ -71,11 +72,16 @@ export function AboutSection() {
             </div>
           </Reveal>
 
-          <Reveal delay={0.12} className="relative pb-8">
+          <Reveal variant="tilt" delay={0.12} className="relative pb-8">
+            <span
+              aria-hidden="true"
+              className="absolute -bottom-4 -start-4 h-24 w-24 bg-brand/90 [clip-path:polygon(0_100%,100%_100%,0_0)]"
+            />
             <div
               aria-hidden="true"
-              className="absolute -inset-3 border border-gold/20 sm:-inset-4"
+              className="absolute -inset-3 border border-brand/30 sm:-inset-4"
             />
+            <Tilt3D className="relative" max={6} depth={16}>
             <figure className="relative overflow-hidden rounded-[2px]">
               <img
                 src="/images/real/factory-entrance.webp"
@@ -90,6 +96,7 @@ export function AboutSection() {
                 سردر کارخانه سنگبری فروردین — شهرک صنعتی رضوانشهر
               </figcaption>
             </figure>
+            </Tilt3D>
 
             <figure className="absolute -bottom-2 start-4 hidden w-40 overflow-hidden rounded-[2px] border-4 border-ink shadow-[0_24px_50px_-24px_rgba(0,0,0,0.8)] sm:block lg:w-48">
               <img

@@ -27,7 +27,7 @@ export function ProductsSection() {
           }
         >
           {products.map((product, index) => (
-            <Reveal key={product.slug} delay={index * 0.07}>
+            <Reveal key={product.slug} variant="tilt" delay={index * 0.07}>
               <ProductCard product={product} featured={featured} />
             </Reveal>
           ))}

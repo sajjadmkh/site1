@@ -10,7 +10,24 @@ export function SiteFooter() {
     <footer className="relative overflow-hidden bg-ink-deep text-bone">
       <div aria-hidden="true" className="h-1 w-full bg-brand" />
 
-      <div className="container-stone pb-8 pt-16">
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 1440 240"
+        preserveAspectRatio="none"
+        className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-56 w-full text-bone/[0.04]"
+      >
+        <path
+          fill="currentColor"
+          d="M0 240V150l150-58 140 74 170-104 150 92 160-66 190 104 180-88 160 70 140-46v112z"
+        />
+        <path
+          fill="currentColor"
+          opacity="0.7"
+          d="M0 240V196l210-52 170 46 220-64 180 54 210-40 230 62 220-38v76z"
+        />
+      </svg>
+
+      <div className="container-stone relative pb-8 pt-16">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.4fr_0.7fr_1fr]">
           <div>
             <LogoFull className="h-16 sm:h-20" />

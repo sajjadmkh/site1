@@ -60,7 +60,7 @@ export function ContactSection() {
               'block rounded-[3px] border border-ink/10 bg-bone p-5 transition-colors duration-300 hover:border-gold/45';
 
             return (
-              <Reveal key={card.label} delay={index * 0.05}>
+              <Reveal key={card.label} variant="tilt" delay={index * 0.05}>
                 {card.href ? (
                   <a
                     href={card.href}

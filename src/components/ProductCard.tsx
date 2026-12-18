@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowUpLeft } from 'lucide-react';
 import type { Product } from '../data/products';
+import { Tilt3D } from './motion/Tilt3D';
 
 type ProductCardProps = {
   product: Product;
@@ -9,27 +10,39 @@ type ProductCardProps = {
 
 export function ProductCard({ product, featured = false }: ProductCardProps) {
   const media = (
-    <Link
-      to={`/products/${product.slug}`}
-      aria-label={`مشاهده جزئیات ${product.name}`}
-      className={`group/media relative block overflow-hidden bg-sand ${
-        featured ? 'h-full min-h-[20rem]' : 'aspect-[4/3]'
-      }`}
+    <Tilt3D
+      className={featured ? 'h-full min-h-[20rem]' : ''}
+      max={featured ? 6 : 8}
+      depth={featured ? 18 : 12}
     >
-      <img
-        src={product.image}
-        alt={product.imageAlt}
-        loading="lazy"
-        decoding="async"
-        width={1200}
-        height={900}
-        className="h-full w-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/media:scale-[1.05]"
-      />
-      <span className="absolute inset-0 bg-gradient-to-t from-ink/45 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover/media:opacity-100" />
-      <span className="absolute bottom-5 end-5 flex size-11 translate-y-2 items-center justify-center rounded-full border border-bone/40 bg-ink/40 text-bone opacity-0 backdrop-blur-sm transition-all duration-500 group-hover/media:translate-y-0 group-hover/media:opacity-100">
-        <ArrowUpLeft className="size-5" strokeWidth={1.6} />
-      </span>
-    </Link>
+      <Link
+        to={`/products/${product.slug}`}
+        aria-label={`مشاهده جزئیات ${product.name}`}
+        className={`group/media relative block overflow-hidden bg-sand ${
+          featured ? 'h-full min-h-[20rem]' : 'aspect-[4/3]'
+        }`}
+      >
+        <img
+          src={product.image}
+          alt={product.imageAlt}
+          loading="lazy"
+          decoding="async"
+          width={1200}
+          height={900}
+          className="h-full w-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/media:scale-[1.05]"
+        />
+        <span className="absolute inset-0 bg-gradient-to-t from-ink/45 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover/media:opacity-100" />
+        <span className="absolute bottom-5 end-5 flex size-11 translate-y-2 items-center justify-center rounded-full border border-bone/40 bg-ink/40 text-bone opacity-0 backdrop-blur-sm transition-all duration-500 group-hover/media:translate-y-0 group-hover/media:opacity-100">
+          <ArrowUpLeft className="size-5" strokeWidth={1.6} />
+        </span>
+        {featured && (
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-0 end-0 size-20 bg-brand [clip-path:polygon(100%_0,100%_100%,0_100%)]"
+          />
+        )}
+      </Link>
+    </Tilt3D>
   );
 
   const details = (
@@ -89,7 +102,7 @@ export function ProductCard({ product, featured = false }: ProductCardProps) {
     return (
       <article className="group grid overflow-hidden rounded-[3px] border border-ink/10 bg-bone shadow-[0_30px_70px_-52px_rgba(27,36,44,0.6)] lg:grid-cols-[0.95fr_1.05fr]">
         {details}
-        <div className="order-first lg:order-last">{media}</div>
+        <div className="relative order-first lg:order-last">{media}</div>
       </article>
     );
   }

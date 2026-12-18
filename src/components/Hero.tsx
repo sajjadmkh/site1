@@ -2,8 +2,10 @@ import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import {
   motion,
+  useMotionValue,
   useReducedMotion,
   useScroll,
+  useSpring,
   useTransform,
   type Variants,
 } from 'framer-motion';
@@ -21,15 +23,19 @@ const item: Variants = {
   show: { opacity: 1, y: 0, transition: { duration: 0.9, ease: [0.22, 1, 0.36, 1] } },
 };
 
+const tiltSpring = { stiffness: 110, damping: 22, mass: 0.7 };
+
 /**
  * The hero is intentionally built as a layered stage:
  * a media layer (`HeroBackground` — photograph today, WebGL scene later) sits
- * behind a copy layer and a scroll indicator. Swapping the media layer for
- * Three.js will not require touching this layout.
+ * behind a copy layer and a scroll indicator. The copy leans in 3D towards the
+ * pointer and drifts on scroll, so the stage reads as depth rather than a flat
+ * banner. Swapping the media layer for Three.js will not touch this layout.
  */
 export function Hero() {
   const heroRef = useRef<HTMLElement>(null);
   const reduceMotion = useReducedMotion();
+
   const { scrollYProgress } = useScroll({
     target: heroRef,
     offset: ['start start', 'end start'],
@@ -38,10 +44,29 @@ export function Hero() {
   const mediaScale = useTransform(scrollYProgress, [0, 1], [1, 1.08]);
   const copyY = useTransform(scrollYProgress, [0, 1], ['0%', '-6%']);
 
+  const pointerX = useMotionValue(0);
+  const pointerY = useMotionValue(0);
+  const rotateY = useSpring(useTransform(pointerX, [-1, 1], [-4, 4]), tiltSpring);
+  const rotateX = useSpring(useTransform(pointerY, [-1, 1], [3.5, -3.5]), tiltSpring);
+
+  const handlePointerMove = (event: React.PointerEvent<HTMLElement>) => {
+    if (reduceMotion || event.pointerType === 'touch') return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    pointerX.set(((event.clientX - rect.left) / rect.width - 0.5) * 2);
+    pointerY.set(((event.clientY - rect.top) / rect.height - 0.5) * 2);
+  };
+
+  const resetPointer = () => {
+    pointerX.set(0);
+    pointerY.set(0);
+  };
+
   return (
     <section
       id="home"
       ref={heroRef}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={resetPointer}
       className="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-ink-deep"
     >
       <HeroBackground
@@ -51,26 +76,24 @@ export function Hero() {
 
       <div className="container-stone relative z-10 pb-36 pt-32 md:pb-44 md:pt-36">
         <motion.div
-          className="mx-auto max-w-4xl text-center"
-          style={reduceMotion ? undefined : { y: copyY }}
+          className="mx-auto max-w-4xl text-center [will-change:transform]"
+          style={
+            reduceMotion
+              ? undefined
+              : {
+                  y: copyY,
+                  rotateX,
+                  rotateY,
+                  transformPerspective: 1200,
+                  transformStyle: 'preserve-3d',
+                }
+          }
         >
           <motion.div variants={container} initial="hidden" animate="show">
-            <motion.div variants={item} className="flex justify-center">
-              <span className="grid size-16 place-items-center rounded-[3px] bg-bone/95 shadow-[0_24px_50px_-30px_rgba(0,0,0,0.75)] ring-1 ring-bone/40 sm:size-[4.5rem]">
-                <img
-                  src="/brand/logo-mark.png"
-                  alt="نشان سنگبری فروردین"
-                  width={512}
-                  height={512}
-                  className="size-11 sm:size-12"
-                />
-              </span>
-            </motion.div>
-
             <motion.p
               variants={item}
               dir="ltr"
-              className="mt-7 text-[0.66rem] font-semibold tracking-[0.45em] text-gold-soft sm:text-[0.72rem]"
+              className="text-[0.66rem] font-semibold tracking-[0.45em] text-gold-soft sm:text-[0.72rem]"
             >
               FARVARDIN STONE · ISFAHAN
             </motion.p>
@@ -105,12 +128,12 @@ export function Hero() {
               variants={item}
               className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row"
             >
-              <Link to="/#products" className="btn btn-outline-light w-full sm:w-auto">
+              <Link to="/#products" className="btn btn-brand w-full sm:w-auto">
                 مشاهده محصولات
-              </Link>
-              <Link to="/#quote" className="btn btn-brand w-full sm:w-auto">
-                استعلام قیمت
                 <ArrowLeft className="size-4" strokeWidth={2} />
+              </Link>
+              <Link to="/#quote" className="btn btn-outline-light w-full sm:w-auto">
+                استعلام قیمت
               </Link>
             </motion.div>
           </motion.div>

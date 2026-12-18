@@ -130,6 +130,8 @@
     font-weight: 600;
     line-height: 1;
     white-space: nowrap;
+    transform-style: preserve-3d;
+    will-change: transform;
     transition:
       background-color 0.4s var(--ease-stone),
       color 0.4s var(--ease-stone),
@@ -138,12 +140,15 @@
       box-shadow 0.4s var(--ease-stone);
   }
 
+  /* Buttons lift off the page on hover and press back into it on click. */
   .btn:hover {
-    transform: translateY(-1px);
+    transform: perspective(640px) translate3d(0, -2px, 0) rotateX(6deg);
+    box-shadow: 0 16px 26px -22px rgb(27 36 44 / 0.6);
   }
 
   .btn:active {
-    transform: translateY(0);
+    transform: perspective(640px) translate3d(0, 1px, 0) rotateX(0deg) scale(0.99);
+    box-shadow: 0 4px 10px -8px rgb(27 36 44 / 0.5);
   }
 
   .btn-brand {

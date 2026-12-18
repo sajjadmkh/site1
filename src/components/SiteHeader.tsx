@@ -6,14 +6,13 @@ import { navItems, site } from '../data/site';
 import { useActiveSection } from '../hooks/useActiveSection';
 import { Logo } from './Logo';
 
-type SiteHeaderProps = {
-  /** True on pages that open with the full-bleed hero. */
-  transparent?: boolean;
-};
-
 const sectionIds = navItems.map((item) => item.href.split('#')[1]);
 
-export function SiteHeader({ transparent = false }: SiteHeaderProps) {
+/**
+ * The header is always a light cream bar, exactly like the printed brand
+ * stationery — the red mark sits straight on it, never inside a white box.
+ */
+export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const { pathname } = useLocation();
@@ -44,25 +43,28 @@ export function SiteHeader({ transparent = false }: SiteHeaderProps) {
     };
   }, [menuOpen]);
 
-  const solid = scrolled || !transparent;
   const isActive = (href: string) =>
     pathname === '/' && activeSection === href.split('#')[1];
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,border-color,backdrop-filter] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-        solid
-          ? 'border-b border-ink/8 bg-bone/92 shadow-[0_18px_40px_-32px_rgba(27,36,44,0.5)] backdrop-blur-xl'
-          : 'border-b border-transparent bg-transparent'
+      className={`fixed inset-x-0 top-0 z-50 border-b bg-bone/94 backdrop-blur-xl transition-[box-shadow,border-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        scrolled
+          ? 'border-ink/10 shadow-[0_18px_40px_-32px_rgba(27,36,44,0.5)]'
+          : 'border-ink/5'
       }`}
     >
       <div
         className={`container-stone relative flex items-center justify-between gap-4 transition-[height] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-          solid ? 'h-[4.5rem]' : 'h-20 lg:h-24'
+          scrolled ? 'h-[4.5rem]' : 'h-20'
         }`}
       >
-        <Link to="/" aria-label="سنگبری فروردین — صفحه اصلی" className="shrink-0">
-          <Logo tone={solid ? 'dark' : 'light'} />
+        <Link
+          to="/"
+          aria-label="سنگبری فروردین — صفحه اصلی"
+          className="shrink-0 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5"
+        >
+          <Logo />
         </Link>
 
         <nav
@@ -76,12 +78,8 @@ export function SiteHeader({ transparent = false }: SiteHeaderProps) {
                 key={navItem.href}
                 to={navItem.href}
                 aria-current={active ? 'page' : undefined}
-                className={`group relative px-4 py-2.5 text-[0.9rem] font-medium transition-colors duration-300 ${
-                  active
-                    ? 'text-brand'
-                    : solid
-                      ? 'text-ink/75 hover:text-ink'
-                      : 'text-bone/80 hover:text-bone'
+                className={`group relative px-4 py-2.5 text-[0.9rem] font-medium transition-[color,transform] duration-300 hover:-translate-y-0.5 ${
+                  active ? 'text-brand' : 'text-ink/75 hover:text-ink'
                 }`}
               >
                 {navItem.label}
@@ -110,11 +108,7 @@ export function SiteHeader({ transparent = false }: SiteHeaderProps) {
             onClick={() => setMenuOpen(true)}
             aria-label="باز کردن منو"
             aria-expanded={menuOpen}
-            className={`inline-flex size-11 items-center justify-center rounded-[2px] border transition-colors duration-300 lg:hidden ${
-              solid
-                ? 'border-ink/15 text-ink hover:border-brand hover:text-brand'
-                : 'border-bone/25 text-bone hover:border-bone/60'
-            }`}
+            className="inline-flex size-11 items-center justify-center rounded-[2px] border border-ink/15 text-ink transition-colors duration-300 hover:border-brand hover:text-brand active:translate-y-px lg:hidden"
           >
             <Menu className="size-5" strokeWidth={1.6} />
           </button>
@@ -133,10 +127,11 @@ export function SiteHeader({ transparent = false }: SiteHeaderProps) {
             <div className="absolute inset-0 bg-bone" />
             <motion.div
               className="relative flex h-full flex-col"
-              initial={{ y: -10, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              exit={{ y: -10, opacity: 0 }}
+              initial={{ y: -10, opacity: 0, rotateX: 8 }}
+              animate={{ y: 0, opacity: 1, rotateX: 0 }}
+              exit={{ y: -10, opacity: 0, rotateX: 8 }}
               transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              style={{ transformPerspective: 900, transformOrigin: 'top center' }}
             >
               <div className="container-stone flex h-20 items-center justify-between">
                 <Logo />
@@ -144,7 +139,7 @@ export function SiteHeader({ transparent = false }: SiteHeaderProps) {
                   type="button"
                   onClick={() => setMenuOpen(false)}
                   aria-label="بستن منو"
-                  className="inline-flex size-11 items-center justify-center rounded-[2px] border border-ink/15 text-ink transition-colors hover:border-brand hover:text-brand"
+                  className="inline-flex size-11 items-center justify-center rounded-[2px] border border-ink/15 text-ink transition-colors hover:border-brand hover:text-brand active:translate-y-px"
                 >
                   <X className="size-5" strokeWidth={1.6} />
                 </button>
@@ -162,7 +157,7 @@ export function SiteHeader({ transparent = false }: SiteHeaderProps) {
                       to={navItem.href}
                       onClick={() => setMenuOpen(false)}
                       aria-current={active ? 'page' : undefined}
-                      className={`flex items-center justify-between border-b border-ink/10 py-4 text-lg font-semibold transition-colors ${
+                      className={`flex items-center justify-between border-b border-ink/10 py-4 text-lg font-semibold transition-[color,transform] duration-300 active:translate-y-px ${
                         active ? 'text-brand' : 'text-ink hover:text-brand'
                       }`}
                     >

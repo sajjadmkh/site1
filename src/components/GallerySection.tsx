@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Maximize2 } from 'lucide-react';
 import { galleryCategories, galleryItems, type GalleryCategory } from '../data/gallery';
 import { Lightbox } from './Lightbox';
+import { Tilt3D } from './motion/Tilt3D';
 import { Reveal } from './Reveal';
 import { SectionHeading } from './SectionHeading';
 
@@ -68,12 +69,17 @@ export function GallerySection() {
         <Reveal className="mt-12">
           <div className="columns-1 gap-5 sm:columns-2 lg:columns-3">
             {items.map((item, index) => (
-              <button
+              <Tilt3D
                 key={item.id}
+                max={7}
+                depth={14}
+                className="mb-5 break-inside-avoid"
+              >
+              <button
                 type="button"
                 onClick={() => setActiveIndex(index)}
                 aria-label={`بزرگ‌نمایی تصویر: ${item.caption}`}
-                className="group relative mb-5 block w-full break-inside-avoid overflow-hidden rounded-[3px] bg-bone text-start"
+                className="group relative block w-full overflow-hidden rounded-[3px] bg-bone text-start"
               >
                 <img
                   src={item.src}
@@ -90,6 +96,7 @@ export function GallerySection() {
                   <Maximize2 className="size-4 shrink-0 text-gold-soft" strokeWidth={1.6} />
                 </span>
               </button>
+              </Tilt3D>
             ))}
           </div>
         </Reveal>
