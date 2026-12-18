@@ -34,7 +34,7 @@ const contactCards: ContactCard[] = [
 
 export function ContactSection() {
   return (
-    <section id="contact" className="section-pad bg-cream">
+    <section id="contact" className="section-pad bg-sand">
       <div className="container-stone">
         <SectionHeading
           eyebrow="ارتباط با ما"
@@ -49,15 +49,15 @@ export function ContactSection() {
                 <span className="flex size-10 items-center justify-center rounded-[2px] border border-gold/30 bg-gold/[0.07]">
                   <card.icon className="size-4.5 text-gold" strokeWidth={1.5} />
                 </span>
-                <span className="mt-4 block text-[0.7rem] font-semibold tracking-[0.14em] text-brown/45">
+                <span className="mt-4 block text-[0.7rem] font-semibold tracking-[0.14em] text-ink/45">
                   {card.label}
                 </span>
-                <span className="mt-2 block text-sm leading-relaxed text-brown">{card.value}</span>
+                <span className="mt-2 block text-sm leading-relaxed text-ink">{card.value}</span>
               </>
             );
 
             const cardClass =
-              'block rounded-[3px] border border-brown/10 bg-bone p-5 transition-colors duration-300 hover:border-gold/45';
+              'block rounded-[3px] border border-ink/10 bg-bone p-5 transition-colors duration-300 hover:border-gold/45';
 
             return (
               <Reveal key={card.label} delay={index * 0.05}>
@@ -80,19 +80,23 @@ export function ContactSection() {
         <Reveal className="mt-14">
           <div
             id="quote"
-            className="grid scroll-mt-28 overflow-hidden rounded-[3px] border border-brown/10 bg-bone lg:grid-cols-2"
+            className="grid scroll-mt-28 overflow-hidden rounded-[3px] border border-ink/10 bg-bone lg:grid-cols-2"
           >
             <div className="relative order-first min-h-[18rem] overflow-hidden lg:order-last lg:min-h-full">
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-0 top-0 z-10 h-1 bg-brand"
+              />
               <img
-                src="/images/lobby.webp"
-                alt="کاربرد سنگ مرمریت فروردین در یک لابی مدرن"
+                src="/images/real/slabs-2.webp"
+                alt="اسلب‌های صیقلی سنگ مرمریت آباده در کارخانه فروردین"
                 loading="lazy"
                 decoding="async"
                 width={1400}
                 height={933}
                 className="absolute inset-0 h-full w-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-charcoal/85 via-charcoal/25 to-charcoal/10" />
+              <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/25 to-ink/10" />
               <div className="absolute inset-x-6 bottom-7 sm:inset-x-9">
                 <p className="text-[0.65rem] font-semibold tracking-[0.3em] text-gold-soft">
                   FARVARDIN STONE
@@ -108,8 +112,8 @@ export function ContactSection() {
 
             <div className="p-6 sm:p-9 lg:p-10">
               <p className="eyebrow">استعلام قیمت</p>
-              <h3 className="mt-4 text-2xl font-black text-brown">درخواست استعلام قیمت</h3>
-              <p className="mt-3 text-sm leading-relaxed text-brown/60">
+              <h3 className="mt-4 text-2xl font-black text-ink">درخواست استعلام قیمت</h3>
+              <p className="mt-3 text-sm leading-relaxed text-ink/60">
                 مشخصات موردنیاز پروژه را وارد کنید؛ قیمت روز و زمان تحویل برای شما ارسال می‌شود.
               </p>
               <div className="mt-7">
@@ -120,7 +124,7 @@ export function ContactSection() {
         </Reveal>
 
         <div className="mt-14 grid gap-6 lg:grid-cols-[1.05fr_0.95fr]">
-          <Reveal className="overflow-hidden rounded-[3px] border border-brown/10 bg-bone">
+          <Reveal className="overflow-hidden rounded-[3px] border border-ink/10 bg-bone">
             <div className="relative h-full min-h-[22rem]">
               <iframe
                 src={site.mapEmbed}
@@ -134,7 +138,7 @@ export function ContactSection() {
                 href={site.mapLink}
                 target="_blank"
                 rel="noreferrer"
-                className="absolute bottom-4 end-4 inline-flex min-h-11 items-center gap-2 rounded-[2px] bg-bone/95 px-4 text-xs font-semibold text-brown shadow-lg backdrop-blur transition-colors hover:bg-bone"
+                className="absolute bottom-4 end-4 inline-flex min-h-11 items-center gap-2 rounded-[2px] bg-bone/95 px-4 text-xs font-semibold text-ink shadow-lg backdrop-blur transition-colors hover:bg-bone"
               >
                 <MapPin className="size-4 text-gold" strokeWidth={1.6} />
                 مسیریابی به کارخانه
@@ -142,10 +146,10 @@ export function ContactSection() {
             </div>
           </Reveal>
 
-          <Reveal delay={0.1} className="rounded-[3px] border border-brown/10 bg-bone p-6 sm:p-9">
+          <Reveal delay={0.1} className="rounded-[3px] border border-ink/10 bg-bone p-6 sm:p-9">
             <p className="eyebrow">ارسال پیام</p>
-            <h3 className="mt-4 text-2xl font-black text-brown">فرم تماس با ما</h3>
-            <p className="mt-3 text-sm leading-relaxed text-brown/60">
+            <h3 className="mt-4 text-2xl font-black text-ink">فرم تماس با ما</h3>
+            <p className="mt-3 text-sm leading-relaxed text-ink/60">
               سؤال یا درخواست همکاری دارید؟ پیام خود را بنویسید.
             </p>
             <div className="mt-7">

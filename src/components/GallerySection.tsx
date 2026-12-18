@@ -28,13 +28,13 @@ export function GallerySection() {
   );
 
   return (
-    <section id="gallery" className="section-pad bg-cream">
+    <section id="gallery" className="section-pad bg-sand">
       <div className="container-stone">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
             eyebrow="گالری تصاویر"
             title="نگاهی به سنگ و کارخانه"
-            subtitle="از بلوک‌های معدن تا اسلب‌های نهایی؛ تصاویری از مسیر تولید سنگ در فروردین."
+            subtitle="تصاویری از کارخانه، سالن تولید و اسلب‌های مرمریت آباده در فروردین."
           />
           <div
             className="flex flex-wrap gap-2"
@@ -54,8 +54,8 @@ export function GallerySection() {
                   aria-pressed={isActive}
                   className={`min-h-11 rounded-[2px] border px-4 text-[0.8rem] font-medium transition-colors duration-300 ${
                     isActive
-                      ? 'border-gold bg-gold text-charcoal'
-                      : 'border-brown/15 text-brown/65 hover:border-gold/60 hover:text-brown'
+                      ? 'border-brand bg-brand text-white'
+                      : 'border-ink/15 text-ink/65 hover:border-brand/50 hover:text-ink'
                   }`}
                 >
                   {category.label}
@@ -84,7 +84,7 @@ export function GallerySection() {
                     ratios[index % ratios.length]
                   }`}
                 />
-                <span className="absolute inset-0 bg-gradient-to-t from-charcoal/75 via-charcoal/5 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+                <span className="absolute inset-0 bg-gradient-to-t from-ink/75 via-ink/5 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
                 <span className="absolute inset-x-4 bottom-4 flex translate-y-2 items-center justify-between gap-3 text-bone opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
                   <span className="text-[0.82rem] font-medium">{item.caption}</span>
                   <Maximize2 className="size-4 shrink-0 text-gold-soft" strokeWidth={1.6} />

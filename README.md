@@ -29,7 +29,9 @@ npm run typecheck  # types only
 - `src/data/products.ts` — product catalogue; add an entry to publish a new stone
   (the products section and `/products/:slug` pick it up automatically)
 - `src/data/gallery.ts` — gallery items and categories
-- `public/images/` — optimized WebP photography
+- `public/images/real/` — real factory, quarry and Abadeh marble photographs (WebP)
+- `public/brand/` — official Farvardin logo: `logo.png` (full lockup) and
+  `logo-mark.png` (header mark, favicon source). Do not recolour or redraw it.
 
 ## Before going live
 

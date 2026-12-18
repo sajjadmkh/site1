@@ -9,6 +9,7 @@ import {
 } from 'framer-motion';
 import { ArrowLeft } from 'lucide-react';
 import { site } from '../data/site';
+import { HeroBackground } from './hero/HeroBackground';
 
 const container: Variants = {
   hidden: {},
@@ -22,9 +23,9 @@ const item: Variants = {
 
 /**
  * The hero is intentionally built as a layered stage:
- * a media layer (currently a photograph, later a WebGL canvas) sits behind a
- * copy layer and a scroll indicator. Swapping the media layer for Three.js
- * will not require touching the layout.
+ * a media layer (`HeroBackground` — photograph today, WebGL scene later) sits
+ * behind a copy layer and a scroll indicator. Swapping the media layer for
+ * Three.js will not require touching this layout.
  */
 export function Hero() {
   const heroRef = useRef<HTMLElement>(null);
@@ -41,42 +42,42 @@ export function Hero() {
     <section
       id="home"
       ref={heroRef}
-      className="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-charcoal"
+      className="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-ink-deep"
     >
-      <motion.div
-        className="absolute inset-0 -z-10"
-        style={reduceMotion ? undefined : { y: mediaY, scale: mediaScale }}
-      >
-        <img
-          src="/images/hero-wide.webp"
-          alt="بلوک‌های سنگ مرمریت در محوطه معدن با کوهستان در پس‌زمینه"
-          width={2048}
-          height={1152}
-          fetchPriority="high"
-          decoding="async"
-          className="h-full w-full object-cover object-center"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-charcoal/70 via-charcoal/25 to-charcoal/60" />
-        <div className="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-bone via-bone/45 to-transparent" />
-      </motion.div>
+      <HeroBackground
+        y={reduceMotion ? undefined : mediaY}
+        scale={reduceMotion ? undefined : mediaScale}
+      />
 
-      <div className="container-stone relative z-10 pb-36 pt-28 md:pb-44 md:pt-32">
+      <div className="container-stone relative z-10 pb-36 pt-32 md:pb-44 md:pt-36">
         <motion.div
           className="mx-auto max-w-4xl text-center"
           style={reduceMotion ? undefined : { y: copyY }}
         >
           <motion.div variants={container} initial="hidden" animate="show">
+            <motion.div variants={item} className="flex justify-center">
+              <span className="grid size-16 place-items-center rounded-[3px] bg-bone/95 shadow-[0_24px_50px_-30px_rgba(0,0,0,0.75)] ring-1 ring-bone/40 sm:size-[4.5rem]">
+                <img
+                  src="/brand/logo-mark.png"
+                  alt="نشان سنگبری فروردین"
+                  width={512}
+                  height={512}
+                  className="size-11 sm:size-12"
+                />
+              </span>
+            </motion.div>
+
             <motion.p
               variants={item}
               dir="ltr"
-              className="text-[0.68rem] font-semibold tracking-[0.45em] text-gold-soft sm:text-[0.75rem]"
+              className="mt-7 text-[0.66rem] font-semibold tracking-[0.45em] text-gold-soft sm:text-[0.72rem]"
             >
-              FARVARDIN STONE FACTORY
+              FARVARDIN STONE · ISFAHAN
             </motion.p>
 
             <motion.h1
               variants={item}
-              className="mt-7 text-[clamp(2.6rem,8.5vw,6.8rem)] leading-[1.08] text-bone [text-shadow:0_6px_44px_rgba(18,20,22,0.5)]"
+              className="mt-5 text-[clamp(2.6rem,8.5vw,6.8rem)] leading-[1.08] text-bone [text-shadow:0_6px_44px_rgba(18,20,22,0.55)]"
             >
               <span className="font-light">سنگبری</span>{' '}
               <span className="font-black">فروردین</span>
@@ -97,19 +98,19 @@ export function Hero() {
               variants={item}
               className="mx-auto mt-6 max-w-xl text-[0.9rem] leading-relaxed text-bone/75 sm:text-base"
             >
-              {site.intro}
+              {site.heroDescription}
             </motion.p>
 
             <motion.div
               variants={item}
               className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row"
             >
-              <Link to="/#quote" className="btn btn-gold w-full sm:w-auto">
-                درخواست استعلام قیمت
-                <ArrowLeft className="size-4" strokeWidth={2} />
-              </Link>
               <Link to="/#products" className="btn btn-outline-light w-full sm:w-auto">
                 مشاهده محصولات
+              </Link>
+              <Link to="/#quote" className="btn btn-brand w-full sm:w-auto">
+                استعلام قیمت
+                <ArrowLeft className="size-4" strokeWidth={2} />
               </Link>
             </motion.div>
           </motion.div>
@@ -124,7 +125,7 @@ export function Hero() {
         <span className="text-[0.6rem] font-medium tracking-[0.35em]">اسکرول</span>
         <span className="relative h-14 w-px overflow-hidden bg-bone/25">
           <motion.span
-            className="absolute inset-x-0 top-0 h-6 bg-gold"
+            className="absolute inset-x-0 top-0 h-6 bg-brand"
             animate={reduceMotion ? undefined : { y: [-24, 60] }}
             transition={{ repeat: Infinity, duration: 2.4, ease: 'easeInOut' }}
           />

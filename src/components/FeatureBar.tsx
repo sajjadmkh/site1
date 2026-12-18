@@ -15,7 +15,7 @@ export function FeatureBar() {
     <section id="features" aria-label="مزیت‌های سنگبری فروردین" className="relative z-20 -mt-16 md:-mt-20">
       <div className="container-stone">
         <Reveal>
-          <div className="grid gap-px overflow-hidden rounded-[3px] border border-brown/10 bg-brown/10 shadow-[0_34px_80px_-46px_rgba(37,40,44,0.55)] sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-px overflow-hidden rounded-[3px] border border-ink/10 bg-ink/10 shadow-[0_34px_80px_-46px_rgba(37,40,44,0.55)] sm:grid-cols-2 lg:grid-cols-4">
             {features.map((feature) => {
               const Icon = icons[feature.icon];
               return (
@@ -25,8 +25,8 @@ export function FeatureBar() {
                 >
                   <Icon className="mt-0.5 size-7 shrink-0 text-gold" strokeWidth={1.35} />
                   <div>
-                    <h2 className="text-[0.95rem] font-bold text-brown">{feature.title}</h2>
-                    <p className="mt-1.5 text-xs leading-relaxed text-brown/60">{feature.text}</p>
+                    <h2 className="text-[0.95rem] font-bold text-ink">{feature.title}</h2>
+                    <p className="mt-1.5 text-xs leading-relaxed text-ink/60">{feature.text}</p>
                   </div>
                 </div>
               );

@@ -39,7 +39,7 @@ export function Lightbox({ items, index, onClose, onIndexChange }: LightboxProps
     <AnimatePresence>
       {isOpen && item && (
         <motion.div
-          className="fixed inset-0 z-[80] flex flex-col bg-charcoal-deep/96 backdrop-blur-sm"
+          className="fixed inset-0 z-[80] flex flex-col bg-ink-deep/96 backdrop-blur-sm"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -88,7 +88,7 @@ export function Lightbox({ items, index, onClose, onIndexChange }: LightboxProps
                     onIndexChange(((index ?? 0) - 1 + items.length) % items.length);
                   }}
                   aria-label="تصویر قبلی"
-                  className="absolute right-3 top-1/2 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-full border border-bone/20 bg-charcoal/60 text-bone/80 transition-colors hover:border-gold hover:text-gold sm:right-6"
+                  className="absolute right-3 top-1/2 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-full border border-bone/20 bg-ink/60 text-bone/80 transition-colors hover:border-gold hover:text-gold sm:right-6"
                 >
                   <ArrowRight className="size-5" strokeWidth={1.6} />
                 </button>
@@ -99,7 +99,7 @@ export function Lightbox({ items, index, onClose, onIndexChange }: LightboxProps
                     onIndexChange(((index ?? 0) + 1) % items.length);
                   }}
                   aria-label="تصویر بعدی"
-                  className="absolute left-3 top-1/2 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-full border border-bone/20 bg-charcoal/60 text-bone/80 transition-colors hover:border-gold hover:text-gold sm:left-6"
+                  className="absolute left-3 top-1/2 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-full border border-bone/20 bg-ink/60 text-bone/80 transition-colors hover:border-gold hover:text-gold sm:left-6"
                 >
                   <ArrowLeft className="size-5" strokeWidth={1.6} />
                 </button>

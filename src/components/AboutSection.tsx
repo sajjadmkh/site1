@@ -11,36 +11,37 @@ const points = [
 
 export function AboutSection() {
   return (
-    <section id="about" className="relative overflow-hidden bg-charcoal text-bone">
+    <section id="about" className="relative overflow-hidden bg-ink text-bone">
       <div
         aria-hidden="true"
-        className="absolute inset-0 opacity-[0.08]"
+        className="absolute inset-0 opacity-[0.1]"
         style={{
-          backgroundImage: 'url(/images/marble-macro.webp)',
+          backgroundImage: 'url(/images/real/slabs-2.webp)',
           backgroundSize: 'cover',
           backgroundPosition: 'center',
         }}
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-l from-charcoal via-charcoal/95 to-charcoal/85"
+        className="absolute inset-0 bg-gradient-to-l from-ink via-ink/95 to-ink/88"
       />
 
       <div className="container-stone section-pad relative">
-        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+        <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
           <Reveal>
             <p className="eyebrow eyebrow-light">درباره ما</p>
             <h2 className="mt-5 text-[clamp(1.8rem,4vw,3rem)] font-black leading-[1.2] text-bone">
-              درباره سنگبری فروردین
+              کارخانه سنگبری فروردین
             </h2>
-            <p className="mt-6 text-[0.95rem] leading-[1.9] text-bone/70 sm:text-base">
-              سنگبری فروردین با تکیه بر تجربه خانوادگی در صنعت سنگ و نگاه به کیفیت و اصالت، در
-              زمینه تولید و عرضه سنگ‌های ساختمانی فعالیت می‌کند. هدف ما ارائه محصولی باکیفیت و
-              ایجاد همکاری مطمئن و ماندگار با فعالان صنعت ساختمان است.
+            <p className="mt-6 text-[0.95rem] leading-[1.9] text-bone/72 sm:text-base">
+              سنگبری فروردین با تکیه بر تجربه خانوادگی در صنعت سنگ، در شهرک صنعتی رضوانشهر
+              اصفهان فعالیت می‌کند. ما بلوک‌های منتخب مرمریت آباده را در کارخانه خود برش
+              می‌دهیم و در قالب اسلب و تایل با پرداخت سفارشی به پروژه‌ها می‌رسانیم.
             </p>
             <p className="mt-4 text-[0.95rem] leading-[1.9] text-bone/55 sm:text-base">
-              کارخانه ما در شهرک صنعتی رضوانشهر اصفهان، با تمرکز بر سنگ مرمریت آباده، بلوک‌های
-              منتخب را برش می‌دهد و در قالب اسلب و تایل با پرداخت سفارشی به پروژه‌ها می‌رساند.
+              برای ما هر سنگ پیش از آنکه یک محصول باشد، بخشی از طبیعت است؛ به همین دلیل انتخاب
+              بلوک، برش و پرداخت را با دقت و حوصله انجام می‌دهیم تا نتیجه، سطحی یکدست و ماندگار
+              باشد.
             </p>
 
             <ul className="mt-8 space-y-3.5">
@@ -70,24 +71,36 @@ export function AboutSection() {
             </div>
           </Reveal>
 
-          <Reveal delay={0.12} className="relative">
+          <Reveal delay={0.12} className="relative pb-8">
             <div
               aria-hidden="true"
               className="absolute -inset-3 border border-gold/20 sm:-inset-4"
             />
-            <figure className="relative overflow-hidden">
+            <figure className="relative overflow-hidden rounded-[2px]">
               <img
-                src="/images/factory-hall.webp"
-                alt="سالن کارخانه سنگبری فروردین با اسلب‌های سنگ مرمریت"
+                src="/images/real/factory-entrance.webp"
+                alt="سردر کارخانه سنگبری فروردین در شهرک صنعتی رضوانشهر اصفهان"
                 loading="lazy"
                 decoding="async"
                 width={1400}
                 height={933}
                 className="aspect-[4/3] w-full object-cover"
               />
-              <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-charcoal/80 to-transparent px-6 pb-5 pt-14 text-xs tracking-[0.12em] text-bone/80">
-                کارخانه سنگبری فروردین — شهرک صنعتی رضوانشهر
+              <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink-deep/85 to-transparent px-6 pb-5 pt-14 text-xs tracking-[0.1em] text-bone/85">
+                سردر کارخانه سنگبری فروردین — شهرک صنعتی رضوانشهر
               </figcaption>
+            </figure>
+
+            <figure className="absolute -bottom-2 start-4 hidden w-40 overflow-hidden rounded-[2px] border-4 border-ink shadow-[0_24px_50px_-24px_rgba(0,0,0,0.8)] sm:block lg:w-48">
+              <img
+                src="/images/real/factory-hall-1.webp"
+                alt="سالن تولید کارخانه با اسلب‌های مرمریت آباده"
+                loading="lazy"
+                decoding="async"
+                width={700}
+                height={700}
+                className="aspect-square w-full object-cover"
+              />
             </figure>
           </Reveal>
         </div>

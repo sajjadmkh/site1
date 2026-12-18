@@ -69,8 +69,8 @@ export function InquiryForm({ variant = 'quote' }: { variant?: Variant }) {
         <span className="flex size-12 items-center justify-center rounded-full bg-gold/15">
           <CheckCircle2 className="size-6 text-gold" strokeWidth={1.7} />
         </span>
-        <p className="mt-4 text-base font-bold text-brown">درخواست شما ثبت شد</p>
-        <p className="mt-2 text-sm leading-relaxed text-brown/65">
+        <p className="mt-4 text-base font-bold text-ink">درخواست شما ثبت شد</p>
+        <p className="mt-2 text-sm leading-relaxed text-ink/65">
           کارشناسان سنگبری فروردین در اولین فرصت کاری با شما تماس می‌گیرند. برای پیگیری سریع‌تر
           می‌توانید از واتساپ هم استفاده کنید.
         </p>
@@ -91,7 +91,7 @@ export function InquiryForm({ variant = 'quote' }: { variant?: Variant }) {
               setErrors({});
               setSubmitted(false);
             }}
-            className="text-sm text-brown/55 underline underline-offset-4 transition-colors hover:text-brown"
+            className="text-sm text-ink/55 underline underline-offset-4 transition-colors hover:text-ink"
           >
             ارسال درخواست جدید
           </button>
@@ -174,7 +174,7 @@ export function InquiryForm({ variant = 'quote' }: { variant?: Variant }) {
       ) : (
         <div className="sm:col-span-2">
           <label className="field-label" htmlFor={`${fieldId}-email`}>
-            ایمیل <span className="font-normal text-brown/40">(اختیاری)</span>
+            ایمیل <span className="font-normal text-ink/40">(اختیاری)</span>
           </label>
           <input
             id={`${fieldId}-email`}
@@ -199,7 +199,7 @@ export function InquiryForm({ variant = 'quote' }: { variant?: Variant }) {
 
       <div className="sm:col-span-2">
         <label className="field-label" htmlFor={`${fieldId}-message`}>
-          توضیحات {isQuote && <span className="font-normal text-brown/40">(اختیاری)</span>}
+          توضیحات {isQuote && <span className="font-normal text-ink/40">(اختیاری)</span>}
         </label>
         <textarea
           id={`${fieldId}-message`}
@@ -225,11 +225,11 @@ export function InquiryForm({ variant = 'quote' }: { variant?: Variant }) {
       </div>
 
       <div className="sm:col-span-2">
-        <button type="submit" className="btn btn-gold w-full">
+        <button type="submit" className="btn btn-brand w-full">
           {isQuote ? 'ثبت درخواست استعلام قیمت' : 'ارسال پیام'}
           <ArrowLeft className="size-4" strokeWidth={2} />
         </button>
-        <p className="mt-3 text-center text-[0.7rem] leading-relaxed text-brown/45">
+        <p className="mt-3 text-center text-[0.7rem] leading-relaxed text-ink/45">
           اطلاعات شما فقط برای پاسخ به همین درخواست استفاده می‌شود.
         </p>
       </div>

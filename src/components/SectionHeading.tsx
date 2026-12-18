@@ -13,8 +13,8 @@ export function SectionHeading({
   tone = 'dark',
   className = '',
 }: SectionHeadingProps) {
-  const titleColor = tone === 'light' ? 'text-bone' : 'text-brown';
-  const subtitleColor = tone === 'light' ? 'text-bone/65' : 'text-brown/65';
+  const titleColor = tone === 'light' ? 'text-bone' : 'text-ink';
+  const subtitleColor = tone === 'light' ? 'text-bone/65' : 'text-ink/65';
 
   return (
     <div className={`max-w-2xl ${className}`}>

@@ -3,6 +3,7 @@ export const site = {
   nameEn: 'FARVARDIN STONE',
   tagline: 'اصالت در دل سنگ',
   role: 'تولید و عرضه سنگ مرمریت آباده',
+  heroDescription: 'ترکیبی از اصالت، تجربه و کیفیت در تولید سنگ‌های ساختمانی.',
   intro:
     'کیفیت، اصالت و انتخابی ماندگار برای پروژه‌های ساختمانی شما',
   description:
@@ -16,11 +17,12 @@ export const site = {
   address: 'اصفهان، شهرک صنعتی رضوانشهر، خیابان ششم غربی',
   addressShort: 'شهرک صنعتی رضوانشهر، خیابان ششم غربی',
   city: 'اصفهان',
-  hours: 'شنبه تا پنجشنبه · ۸:۰۰ تا ۱۷:۰۰',
+  hours: 'شنبه تا چهارشنبه ۸:۰۰ تا ۱۹:۳۰ · پنجشنبه ۸:۰۰ تا ۱۸:۰۰',
   mapEmbed:
-    'https://maps.google.com/maps?q=%D8%B4%D9%87%D8%B1%DA%A9%20%D8%B5%D9%86%D8%B9%D8%AA%DB%8C%20%D8%B1%D8%B6%D9%88%D8%A7%D9%86%D8%B4%D9%87%D8%B1%20%D8%A7%D8%B5%D9%81%D9%87%D8%A7%D9%86&z=12&output=embed',
+    'https://maps.google.com/maps?q=%D8%B3%D9%86%DA%AF%D8%A8%D8%B1%DB%8C%20%D9%81%D8%B1%D9%88%D8%B1%D8%AF%DB%8C%D9%86%20%D8%B1%D8%B6%D9%88%D8%A7%D9%86%D8%B4%D9%87%D8%B1&z=13&output=embed',
+  // Official Google Business listing of the factory.
   mapLink:
-    'https://www.google.com/maps/search/?api=1&query=%D8%B4%D9%87%D8%B1%DA%A9+%D8%B5%D9%86%D8%B9%D8%AA%DB%8C+%D8%B1%D8%B6%D9%88%D8%A7%D9%86%D8%B4%D9%87%D8%B1+%D8%A7%D8%B5%D9%81%D9%87%D8%A7%D9%86',
+    'https://www.google.com/maps/search/?api=1&query=%D8%B3%D9%86%DA%AF%D8%A8%D8%B1%DB%8C+%D9%81%D8%B1%D9%88%D8%B1%D8%AF%DB%8C%D9%86+%D8%B1%D8%B6%D9%88%D8%A7%D9%86%D8%B4%D9%87%D8%B1',
 } as const;
 
 export const navItems = [

@@ -13,11 +13,11 @@ export function ProductsSection() {
           <SectionHeading
             eyebrow="کاتالوگ سنگ"
             title="محصولات ما"
-            subtitle="سنگ‌هایی با زیبایی طبیعی و کیفیت ماندگار"
+            subtitle="تمرکز ما بر سنگ مرمریت آباده است؛ سنگی طبیعی با رگه‌های یکتا و کیفیت ماندگار."
           />
-          <p className="max-w-xs text-sm leading-relaxed text-brown/55 md:text-end">
-            قیمت هر سنگ بر اساس ابعاد، ضخامت و حجم سفارش تعیین می‌شود؛ برای دریافت قیمت روز،
-            استعلام خود را ارسال کنید.
+          <p className="max-w-xs text-sm leading-relaxed text-ink/55 md:text-end">
+            قیمت هر سنگ بر اساس ابعاد، ضخامت و حجم سفارش تعیین می‌شود و به‌صورت عمومی اعلام
+            نمی‌گردد؛ برای دریافت قیمت روز، استعلام خود را ارسال کنید.
           </p>
         </div>
 

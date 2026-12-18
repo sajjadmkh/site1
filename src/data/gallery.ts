@@ -1,9 +1,9 @@
 export const galleryCategories = [
   { id: 'all', label: 'همه' },
-  { id: 'blocks', label: 'بلوک‌های سنگ' },
-  { id: 'products', label: 'محصولات' },
-  { id: 'factory', label: 'محیط کارخانه' },
+  { id: 'factory', label: 'کارخانه' },
+  { id: 'products', label: 'محصولات سنگی' },
   { id: 'process', label: 'فرآیند تولید' },
+  { id: 'blocks', label: 'بلوک‌های سنگ' },
 ] as const;
 
 export type GalleryCategory = Exclude<(typeof galleryCategories)[number]['id'], 'all'>;
@@ -16,61 +16,52 @@ export type GalleryItem = {
   category: GalleryCategory;
 };
 
+/**
+ * Only photographs of Farvardin Stone itself belong here — the factory
+ * entrance, the production hall and the Abadeh marble inventory.
+ * Add new items to this list as more official photographs arrive.
+ */
 export const galleryItems: GalleryItem[] = [
   {
-    id: 'blocks-dawn',
-    src: '/images/blocks-dawn.webp',
-    alt: 'بلوک‌های بزرگ سنگ مرمریت در محوطه معدن هنگام طلوع',
-    caption: 'بلوک‌های سنگ در محوطه معدن',
-    category: 'blocks',
-  },
-  {
-    id: 'blocks-yard',
-    src: '/images/hero-quarry.webp',
-    alt: 'انبوه بلوک‌های سنگ کرم‌رنگ با کوهستان در پس‌زمینه',
-    caption: 'بلوک‌های استخراج‌شده آباده',
-    category: 'blocks',
-  },
-  {
-    id: 'marble-macro',
-    src: '/images/marble-macro.webp',
-    alt: 'بافت نزدیک سنگ مرمریت با رگه‌های طبیعی',
-    caption: 'بافت و رگه‌های مرمریت آباده',
-    category: 'products',
-  },
-  {
-    id: 'lobby',
-    src: '/images/lobby.webp',
-    alt: 'لابی مدرن با سنگ مرمریت کرم‌رنگ در کف و میز',
-    caption: 'کاربرد مرمریت در فضای معماری',
-    category: 'products',
-  },
-  {
-    id: 'bathroom',
-    src: '/images/bathroom.webp',
-    alt: 'سرویس بهداشتی لوکس با سنگ مرمریت کرم‌رنگ',
-    caption: 'مرمریت در فضای داخلی',
-    category: 'products',
+    id: 'factory-entrance',
+    src: '/images/real/factory-entrance.webp',
+    alt: 'سردر کارخانه سنگبری فروردین در شهرک صنعتی رضوانشهر اصفهان',
+    caption: 'سردر کارخانه سنگبری فروردین',
+    category: 'factory',
   },
   {
     id: 'factory-hall',
-    src: '/images/factory-hall.webp',
-    alt: 'سالن کارخانه سنگبری با اسلب‌های ایستاده و نور طبیعی',
-    caption: 'سالن نگهداری اسلب‌ها',
+    src: '/images/real/factory-hall-1.webp',
+    alt: 'سالن تولید کارخانه با اسلب‌های سنگ مرمریت روی پالت',
+    caption: 'سالن تولید و اسلب‌های آماده',
     category: 'factory',
   },
   {
-    id: 'showroom',
-    src: '/images/showroom.webp',
-    alt: 'اسلب‌های صیقلی سنگ در نمایشگاه سنگ',
-    caption: 'نمایشگاه اسلب سنگ',
-    category: 'factory',
+    id: 'slabs-polished',
+    src: '/images/real/slabs-1.webp',
+    alt: 'اسلب‌های صیقلی سنگ مرمریت آباده در سالن کارخانه',
+    caption: 'اسلب‌های صیقلی مرمریت آباده',
+    category: 'products',
   },
   {
-    id: 'process-saw',
-    src: '/images/process-saw.webp',
-    alt: 'دستگاه برش صنعتی در حال برش بلوک سنگ با پاشش آب',
-    caption: 'برش بلوک با دستگاه اره',
+    id: 'slabs-close',
+    src: '/images/real/slabs-2.webp',
+    alt: 'نمای نزدیک از بافت و رگه‌های اسلب مرمریت آباده',
+    caption: 'بافت و رگه‌های مرمریت',
+    category: 'products',
+  },
+  {
+    id: 'cutting',
+    src: '/images/real/factory-hall-2.webp',
+    alt: 'اپراتور در حال برش اسلب سنگ با دستگاه اره صنعتی',
+    caption: 'برش اسلب با اره صنعتی',
     category: 'process',
+  },
+  {
+    id: 'quarry-blocks',
+    src: '/images/real/quarry.webp',
+    alt: 'بلوک‌های سنگ مرمریت در محوطه معدن با کوهستان در پس‌زمینه',
+    caption: 'بلوک‌های استخراج‌شده مرمریت',
+    category: 'blocks',
   },
 ];

@@ -1,13 +1,21 @@
 @import "tailwindcss";
 
+/*
+ * Farvardin Stone brand tokens.
+ * Red is a signal colour only (primary CTAs, active nav, brand details);
+ * the canvas stays off-white, warm beige and stone gold.
+ */
 @theme {
-  --color-bone: #faf8f4;
-  --color-cream: #f4f0e9;
-  --color-gold: #b9945b;
-  --color-gold-soft: #d9c2a0;
-  --color-brown: #514034;
-  --color-charcoal: #25282c;
-  --color-charcoal-deep: #1c1f22;
+  --color-bone: #f8f6f1;
+  --color-sand: #f1eade;
+  --color-beige: #e9ddca;
+  --color-gold: #b99565;
+  --color-gold-soft: #d8c0a0;
+  --color-ink: #26313c;
+  --color-ink-deep: #1b242c;
+  --color-stone: #77736f;
+  --color-brand: #b52e35;
+  --color-brand-deep: #93242b;
 
   --font-sans: "Vazirmatn Variable", "Vazirmatn", ui-sans-serif, system-ui, sans-serif;
 
@@ -23,7 +31,7 @@
 
   body {
     background-color: var(--color-bone);
-    color: var(--color-brown);
+    color: var(--color-ink);
     font-family: var(--font-sans);
     font-feature-settings: "ss01" on;
     -webkit-font-smoothing: antialiased;
@@ -33,12 +41,12 @@
   }
 
   ::selection {
-    background-color: var(--color-gold);
+    background-color: var(--color-brand);
     color: #fff;
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-gold);
+    outline: 2px solid var(--color-brand);
     outline-offset: 2px;
   }
 
@@ -138,41 +146,41 @@
     transform: translateY(0);
   }
 
-  .btn-gold {
-    background-color: var(--color-gold);
-    color: var(--color-charcoal);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.22);
+  .btn-brand {
+    background-color: var(--color-brand);
+    color: #fff;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16);
   }
 
-  .btn-gold:hover {
-    background-color: #c7a56e;
+  .btn-brand:hover {
+    background-color: var(--color-brand-deep);
     box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.25),
-      0 14px 30px -16px rgb(185 148 91 / 0.9);
+      inset 0 1px 0 rgb(255 255 255 / 0.18),
+      0 16px 32px -18px rgb(181 46 53 / 0.85);
   }
 
   .btn-outline-light {
-    border: 1px solid rgb(250 248 244 / 0.45);
+    border: 1px solid rgb(248 246 241 / 0.45);
     color: var(--color-bone);
-    background-color: rgb(250 248 244 / 0.06);
+    background-color: rgb(27 36 44 / 0.16);
     backdrop-filter: blur(6px);
   }
 
   .btn-outline-light:hover {
-    background-color: rgb(250 248 244 / 0.15);
-    border-color: rgb(250 248 244 / 0.85);
+    background-color: rgb(248 246 241 / 0.16);
+    border-color: rgb(248 246 241 / 0.85);
   }
 
   .btn-outline-dark {
-    border: 1px solid rgb(81 64 52 / 0.22);
-    color: var(--color-brown);
+    border: 1px solid rgb(38 49 60 / 0.22);
+    color: var(--color-ink);
     background-color: transparent;
   }
 
   .btn-outline-dark:hover {
-    border-color: var(--color-gold);
-    color: var(--color-charcoal);
-    background-color: rgb(185 148 91 / 0.08);
+    border-color: var(--color-brand);
+    color: var(--color-brand);
+    background-color: rgb(181 46 53 / 0.05);
   }
 
   .eyebrow {
@@ -195,7 +203,12 @@
   }
 
   .eyebrow-light {
-    color: rgb(217 194 160 / 0.95);
+    color: rgb(216 192 160 / 0.95);
+  }
+
+  .eyebrow-brand::before {
+    background-color: var(--color-brand);
+    opacity: 1;
   }
 
   .field-label {
@@ -203,7 +216,7 @@
     margin-bottom: 0.5rem;
     font-size: 0.8rem;
     font-weight: 600;
-    color: rgb(81 64 52 / 0.85);
+    color: rgb(38 49 60 / 0.85);
   }
 
   .field-input {
@@ -211,9 +224,9 @@
     min-height: 3rem;
     padding: 0.75rem 1rem;
     border-radius: 2px;
-    border: 1px solid rgb(81 64 52 / 0.16);
+    border: 1px solid rgb(38 49 60 / 0.16);
     background-color: var(--color-bone);
-    color: var(--color-brown);
+    color: var(--color-ink);
     font-size: 0.95rem;
     transition:
       border-color 0.3s var(--ease-stone),
@@ -222,42 +235,42 @@
   }
 
   .field-input::placeholder {
-    color: rgb(81 64 52 / 0.35);
+    color: rgb(38 49 60 / 0.35);
   }
 
   .field-input:hover {
-    border-color: rgb(81 64 52 / 0.3);
+    border-color: rgb(38 49 60 / 0.3);
   }
 
   .field-input:focus {
     outline: none;
-    border-color: var(--color-gold);
-    box-shadow: 0 0 0 3px rgb(185 148 91 / 0.18);
+    border-color: var(--color-brand);
+    box-shadow: 0 0 0 3px rgb(181 46 53 / 0.14);
   }
 
   .field-input[aria-invalid="true"] {
-    border-color: #a8483c;
-    box-shadow: 0 0 0 3px rgb(168 72 60 / 0.12);
+    border-color: var(--color-brand);
+    box-shadow: 0 0 0 3px rgb(181 46 53 / 0.12);
   }
 
   .field-error {
     margin-top: 0.4rem;
     font-size: 0.75rem;
-    color: #a8483c;
+    color: var(--color-brand);
   }
 }
 
-@utility text-outline-gold {
+@utility text-outline-brand {
   color: transparent;
-  -webkit-text-stroke: 1px rgb(185 148 91 / 0.32);
+  -webkit-text-stroke: 1px rgb(181 46 53 / 0.28);
 }
 
 @utility stone-grain {
   background-image:
-    radial-gradient(ellipse at 15% 0%, rgb(185 148 91 / 0.09), transparent 55%),
-    radial-gradient(ellipse at 90% 85%, rgb(81 64 52 / 0.07), transparent 50%);
+    radial-gradient(ellipse at 15% 0%, rgb(185 149 101 / 0.1), transparent 55%),
+    radial-gradient(ellipse at 90% 85%, rgb(233 221 202 / 0.5), transparent 50%);
 }
 
 @utility hairline {
-  background-image: linear-gradient(to bottom, transparent, rgb(185 148 91 / 0.55), transparent);
+  background-image: linear-gradient(to bottom, transparent, rgb(181 46 53 / 0.45), transparent);
 }
